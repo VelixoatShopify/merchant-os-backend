@@ -1,4 +1,4 @@
-// @ts-check
+import cors from "cors";
 import { join } from "path";
 import { readFileSync } from "fs";
 import express from "express";
@@ -15,8 +15,8 @@ const PORT = parseInt(
 
 const STATIC_PATH =
   process.env.NODE_ENV === "production"
-    ? `${process.cwd()}/frontend/dist`
-    : `${process.cwd()}/frontend/`;
+    ? `${process.cwd()}/../merchant-os/dist`
+    : `${process.cwd()}/../merchant-os`;
 
 const app = express();
 
@@ -38,6 +38,7 @@ app.post(
 app.use("/api/*", shopify.validateAuthenticatedSession());
 
 app.use(express.json());
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
 app.get("/api/products/count", async (_req, res) => {
   const client = new shopify.api.clients.Graphql({
